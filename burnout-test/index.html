@@ -1047,6 +1047,39 @@
     };
 
     /* ==========================================================
+       RESULT LOGGER (Google Apps Script / pick-lab)
+       - 사용자가 10문항을 직접 끝까지 풀어 결과가 나온 순간 1회만 전송
+       - ?result= 공유 링크로 바로 들어온 경우에는 전송하지 않음
+       - 개인정보는 수집·전송하지 않음
+       ========================================================== */
+    var LOGGER_URL = 'https://script.google.com/macros/s/AKfycbxb_VBTlTIirTYSj_rx-yPqIe169V8w_ZKWAaKGWkMUBGFUbKY1youqv3e6DWEyVwv6FA/exec';
+    var resultLogged = false;
+
+    function logResult(typeId) {
+      if (resultLogged) return;
+      resultLogged = true;
+      try {
+        var t = TYPES[typeId];
+        if (!t) return;
+        var payload = {
+          test_id: 'burnout-test',
+          result_id: typeId,
+          result_title: t.name,
+          score: t.battery,
+          answers: answers.slice(),
+          source: 'github-pages'
+        };
+        fetch(LOGGER_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).catch(function () {});
+      } catch (e) {}
+    }
+
+    /* ==========================================================
        APP STATE & DOM HELPERS
        ========================================================== */
     var BASE_TITLE = document.title;
@@ -1157,6 +1190,7 @@
       current = 0;
       locked = false;
       currentTypeId = null;
+      resultLogged = false;
       try { history.replaceState(null, '', location.pathname); } catch (e) {}
       document.title = BASE_TITLE;
       showScreen('quiz');
@@ -1169,6 +1203,7 @@
 
     function finish() {
       var typeId = scoreAnswers(answers);
+      logResult(typeId);
       try { history.replaceState(null, '', location.pathname + '?result=' + typeId); } catch (e) {}
       showResult(typeId, false);
     }

@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>직장·일 번아웃 유형 테스트 — 출근 전, 내 멘탈 배터리 잔량은? | 마인드랩 mind-lab</title>
+  <title>직장·일 번아웃 유형 테스트 — 출근 전, 내 멘탈 배터리 잔량은? | 픽랩 pick-lab</title>
   <meta name="description" content="10문항, 약 1분. 출근 전 내 멘탈 배터리 잔량과 직장·일 번아웃 유형을 알아보는 테스트. 6가지 유형 중 나는 어디일까요?">
   <meta name="theme-color" content="#FBF6EF">
 
   <meta property="og:title" content="직장·일 번아웃 유형 테스트 — 출근 전, 내 멘탈 배터리 잔량은?">
   <meta property="og:description" content="10문항, 약 1분. 내 멘탈 배터리 잔량과 번아웃 유형을 확인하고 친구에게 공유해 보세요.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://bokdolvibe.github.io/mind-lab/burnout-test/">
-  <meta property="og:site_name" content="마인드랩 mind-lab">
+  <meta property="og:url" content="https://bokdolvibe.github.io/pick-lab/burnout-test/">
+  <meta property="og:site_name" content="픽랩 pick-lab">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="직장·일 번아웃 유형 테스트 — 출근 전, 내 멘탈 배터리 잔량은?">
@@ -600,12 +600,12 @@
 <body>
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="../" aria-label="마인드랩 mind-lab 홈으로">
+      <a class="brand" href="../" aria-label="픽랩 pick-lab 홈으로">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none"><rect x="1.5" y="6" width="17" height="12" rx="4" stroke="#fff" stroke-width="2"/><rect x="20" y="9.5" width="2.8" height="5" rx="1.4" fill="#fff"/><path d="M11.4 8.4 7.6 12.8h3l-.9 3 4.2-4.7h-3.2l.7-2.7Z" fill="#fff"/></svg>
         </span>
-        <span class="brand-name">마인드랩</span>
-        <span class="brand-sub">mind-lab</span>
+        <span class="brand-name">픽랩</span>
+        <span class="brand-sub">pick-lab</span>
       </a>
       <a class="top-home" href="../">다른 테스트 보기</a>
     </header>
@@ -1330,7 +1330,7 @@
       root.style.setProperty('--accent', t.accent);
       root.style.setProperty('--accent-soft', t.soft);
       document.getElementById('result-body').innerHTML = buildResultHtml(t, shared);
-      document.title = t.name + ' (배터리 ' + t.battery + '%) — 직장·일 번아웃 유형 테스트 | 마인드랩';
+      document.title = t.name + ' (배터리 ' + t.battery + '%) — 직장·일 번아웃 유형 테스트 | 픽랩';
       showScreen('result');
       animateGauge(t.battery);
     }
@@ -1421,7 +1421,7 @@
     }
 
     // 노출용 (디버그·검증 스크립트에서 사용)
-    window.__MINDLAB_BURNOUT__ = {
+    window.__PICKLAB_BURNOUT__ = {
       QUESTIONS: QUESTIONS,
       TYPES: TYPES,
       ARCH: ARCH,

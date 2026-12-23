@@ -1,12 +1,12 @@
-# 마인드랩 | mind-lab
+# 픽랩 | pick-lab
 
 잠깐 멈추고 나를 들여다보는 1분 심리테스트 모음. 설치나 빌드 없이 순수 정적 HTML/CSS/JS로 동작하며, GitHub Pages로 바로 서빙됩니다.
 
 ## 라이브 주소
 
-- 허브: https://bokdolvibe.github.io/mind-lab/
-- 테스트 01 · 직장·일 번아웃 유형 테스트: https://bokdolvibe.github.io/mind-lab/burnout-test/
-- 결과 공유 링크 예시: https://bokdolvibe.github.io/mind-lab/burnout-test/?result=perfection
+- 허브: https://bokdolvibe.github.io/pick-lab/
+- 테스트 01 · 직장·일 번아웃 유형 테스트: https://bokdolvibe.github.io/pick-lab/burnout-test/
+- 결과 공유 링크 예시: https://bokdolvibe.github.io/pick-lab/burnout-test/?result=perfection
 
 ## 테스트 목록
 

@@ -549,6 +549,101 @@
       margin-top: 9px; font-size: 12.5px; font-weight: 700; color: #A8431F;
     }
 
+    /* ---------- live stats ---------- */
+    .stats-section[hidden] { display: none !important; }
+    .r-section.stats-section { animation: none; }
+    .r-section.stats-section:not([hidden]) {
+      animation: statsIn .35s cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes statsIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .st-summary {
+      display: grid; gap: 3px;
+      text-align: center;
+      background: var(--accent-soft);
+      border-radius: 18px;
+      padding: 13px 12px 12px;
+      margin-bottom: 12px;
+    }
+    .st-total {
+      font-size: 14.5px; font-weight: 700; color: var(--ink);
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+    }
+    .st-total b {
+      font-size: 20px; font-weight: 800; letter-spacing: -0.03em;
+    }
+    .st-mine-line {
+      font-size: 13px; font-weight: 600; color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+    .st-mine-line b { font-weight: 800; color: var(--ink); }
+    .st-mine-line span { color: var(--ink-mute); }
+
+    .st-bars { list-style: none; display: grid; gap: 8px; }
+    .st-row {
+      background: #FBF5EC;
+      border: 1.5px solid transparent;
+      border-radius: 16px;
+      padding: 9px 11px 10px;
+    }
+    .st-row.is-mine {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .st-head {
+      display: flex; align-items: center; gap: 6px;
+      margin-bottom: 7px;
+      min-width: 0;
+    }
+    .st-emoji { flex: none; font-size: 15px; line-height: 1; }
+    .st-name {
+      min-width: 0;
+      font-size: 13.5px; font-weight: 700; letter-spacing: -0.02em;
+      color: var(--ink-soft);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .st-row.is-mine .st-name { color: var(--ink); font-weight: 800; }
+    .st-badge {
+      flex: none;
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0;
+      color: #fff; background: var(--accent);
+      padding: 3px 7px; border-radius: 999px; line-height: 1.25;
+      white-space: nowrap;
+    }
+    .st-val {
+      margin-left: auto; flex: none;
+      display: inline-flex; align-items: baseline; gap: 4px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .st-val b { font-size: 14px; font-weight: 800; color: var(--ink); }
+    .st-val span { font-size: 11.5px; font-weight: 600; color: var(--ink-mute); }
+    .st-track {
+      height: 10px; border-radius: 999px;
+      background: #EDE2D1;
+      overflow: hidden;
+    }
+    .st-row.is-mine .st-track { background: rgba(255,255,255,.78); }
+    .st-fill {
+      width: 0; height: 100%; border-radius: 999px;
+      background: var(--bar-color, var(--accent));
+      transition: width .8s cubic-bezier(.22,.8,.2,1);
+    }
+    .st-fill.has-any { min-width: 8px; }
+    .st-empty {
+      text-align: center;
+      font-size: 14.5px; font-weight: 700; color: var(--ink-soft);
+      padding: 16px 8px 14px;
+    }
+    .st-foot {
+      margin-top: 10px; text-align: center;
+      font-size: 11.5px; color: var(--ink-mute);
+    }
+
     /* ---------- share area ---------- */
     .share-area {
       margin-top: 16px;
@@ -1080,6 +1175,180 @@
     }
 
     /* ==========================================================
+       LIVE STATS (GET ?test_id=burnout-test)
+       - 서버가 집계한 실제 숫자만 표시 (가짜 +1 없음)
+       - 실패·타임아웃·비정상 JSON이면 조용히 섹션을 숨김
+       ========================================================== */
+    var STATS_TIMEOUT_MS = 6000;
+    var TYPE_ORDER = ['steady', 'caffeine', 'perfection', 'radar', 'autopilot', 'reboot'];
+    var statsTimer = null;
+    var statsSeq = 0;
+    var statsAbort = null;
+
+    function isValidStats(d) {
+      if (!d || typeof d !== 'object') return false;
+      if (d.ok !== true) return false;
+      if (typeof d.total !== 'number' || !isFinite(d.total) || d.total < 0) return false;
+      if (!d.counts || typeof d.counts !== 'object' || Array.isArray(d.counts)) return false;
+      for (var i = 0; i < TYPE_ORDER.length; i++) {
+        var id = TYPE_ORDER[i];
+        if (Object.prototype.hasOwnProperty.call(d.counts, id)) {
+          var c = d.counts[id];
+          if (typeof c !== 'number' || !isFinite(c) || c < 0) return false;
+        }
+      }
+      return true;
+    }
+
+    function abortStats() {
+      if (statsAbort) {
+        try { statsAbort.abort(); } catch (e) {}
+        statsAbort = null;
+      }
+    }
+
+    function stopStats() {
+      if (statsTimer) { clearTimeout(statsTimer); statsTimer = null; }
+      statsSeq++;
+      abortStats();
+    }
+
+    function hideStats() {
+      var sec = document.getElementById('stats-section');
+      if (sec) sec.hidden = true;
+    }
+
+    function requestStats(typeId, delay) {
+      if (statsTimer) { clearTimeout(statsTimer); statsTimer = null; }
+      abortStats();
+      var seq = ++statsSeq;
+      var start = function () {
+        statsTimer = null;
+        fetchStats(typeId, seq);
+      };
+      if (delay > 0) statsTimer = setTimeout(start, delay);
+      else start();
+    }
+
+    function fetchStats(typeId, seq) {
+      var url = LOGGER_URL + '?test_id=burnout-test';
+      var ctrl = null;
+      var done = false;
+      try { if (window.AbortController) ctrl = new AbortController(); } catch (e) { ctrl = null; }
+      statsAbort = ctrl;
+
+      var timeoutId = setTimeout(function () {
+        if (done || seq !== statsSeq) return;
+        done = true;
+        try { if (ctrl) ctrl.abort(); } catch (e) {}
+        hideStats();
+      }, STATS_TIMEOUT_MS);
+
+      function fail() {
+        if (done || seq !== statsSeq) return;
+        done = true;
+        clearTimeout(timeoutId);
+        hideStats();
+      }
+
+      try {
+        var opts = { method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store' };
+        if (ctrl) opts.signal = ctrl.signal;
+        fetch(url, opts)
+          .then(function (res) {
+            if (!res.ok) throw new Error('http ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (done || seq !== statsSeq) return;
+            done = true;
+            clearTimeout(timeoutId);
+            if (statsAbort === ctrl) statsAbort = null;
+            if (!isValidStats(data)) { hideStats(); return; }
+            renderStats(data, typeId);
+          })
+          .catch(function () {
+            if (statsAbort === ctrl) statsAbort = null;
+            fail();
+          });
+      } catch (e) {
+        fail();
+      }
+    }
+
+    function renderStats(data, typeId) {
+      var sec = document.getElementById('stats-section');
+      var body = document.getElementById('stats-body');
+      if (!sec || !body) return;
+
+      var total = Math.floor(data.total);
+      if (total <= 0) {
+        body.innerHTML = '<div class="st-empty">🌱 첫 번째 참여자예요!</div>';
+        sec.hidden = false;
+        return;
+      }
+
+      function countOf(id) {
+        if (!Object.prototype.hasOwnProperty.call(data.counts, id)) return 0;
+        return Math.max(0, Math.floor(data.counts[id]));
+      }
+
+      var rows = [];
+      for (var i = 0; i < TYPE_ORDER.length; i++) {
+        var id = TYPE_ORDER[i];
+        var c = countOf(id);
+        var pct = Math.round((c / total) * 100);
+        rows.push({ id: id, idx: i, count: c, pct: Math.max(0, Math.min(100, pct)) });
+      }
+      // 비율(개수) 높은 순 정렬, 동률은 기존 TYPES 순서 유지
+      rows.sort(function (a, b) { return (b.count - a.count) || (a.idx - b.idx); });
+
+      var myCount = countOf(typeId);
+      var myPct = Math.max(0, Math.min(100, Math.round((myCount / total) * 100)));
+
+      var html =
+        '<div class="st-summary">' +
+          '<div class="st-total">📊 지금까지 <b>' + total + '</b>명 참여</div>' +
+          '<div class="st-mine-line">나와 같은 유형 <b>' + myPct + '%</b> <span>(' + myCount + '명)</span></div>' +
+        '</div>' +
+        '<ul class="st-bars">';
+
+      for (var j = 0; j < rows.length; j++) {
+        var r = rows[j];
+        var t = TYPES[r.id];
+        if (!t) continue;
+        var mine = r.id === typeId;
+        html +=
+          '<li class="st-row' + (mine ? ' is-mine' : '') + '"' + (mine ? ' aria-current="true"' : '') + ' style="--bar-color:' + t.accent + '">' +
+            '<div class="st-head">' +
+              '<span class="st-emoji" aria-hidden="true">' + t.emoji + '</span>' +
+              '<span class="st-name">' + esc(t.name) + '</span>' +
+              (mine ? '<span class="st-badge">내 결과</span>' : '') +
+              '<span class="st-val"><b>' + r.pct + '%</b><span>' + r.count + '명</span></span>' +
+            '</div>' +
+            '<div class="st-track">' +
+              '<div class="st-fill' + (r.count > 0 ? ' has-any' : '') + '" data-w="' + r.pct + '"></div>' +
+            '</div>' +
+          '</li>';
+      }
+
+      html += '</ul><p class="st-foot">익명으로 집계된 실시간 통계예요</p>';
+      body.innerHTML = html;
+      sec.hidden = false;
+
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          if (!document.getElementById('stats-section') || document.getElementById('stats-section').hidden) return;
+          var fills = body.querySelectorAll('.st-fill');
+          for (var k = 0; k < fills.length; k++) {
+            var w = Number(fills[k].getAttribute('data-w')) || 0;
+            fills[k].style.width = w + '%';
+          }
+        });
+      });
+    }
+
+    /* ==========================================================
        APP STATE & DOM HELPERS
        ========================================================== */
     var BASE_TITLE = document.title;
@@ -1191,6 +1460,7 @@
       locked = false;
       currentTypeId = null;
       resultLogged = false;
+      stopStats();
       try { history.replaceState(null, '', location.pathname); } catch (e) {}
       document.title = BASE_TITLE;
       showScreen('quiz');
@@ -1206,6 +1476,8 @@
       logResult(typeId);
       try { history.replaceState(null, '', location.pathname + '?result=' + typeId); } catch (e) {}
       showResult(typeId, false);
+      // 전송된 본인 응답까지 최대한 반영되도록 약 800ms 뒤 실시간 통계 조회
+      requestStats(typeId, 800);
     }
 
     /* ---------- result rendering ---------- */
@@ -1322,6 +1594,11 @@
           supportHtml +
         '</section>' +
 
+        '<section class="r-section stats-section" id="stats-section" hidden>' +
+          '<h2 class="r-h">지금까지 참여한 유형 분포</h2>' +
+          '<div id="stats-body"></div>' +
+        '</section>' +
+
         '<section class="share-area">' + shareHtml + '</section>'
       );
     }
@@ -1360,6 +1637,7 @@
     function showResult(typeId, shared) {
       var t = TYPES[typeId];
       if (!t) return;
+      stopStats();
       currentTypeId = typeId;
       var root = document.getElementById('result-root');
       root.style.setProperty('--accent', t.accent);
@@ -1451,6 +1729,7 @@
     var rid = params.get('result');
     if (rid && Object.prototype.hasOwnProperty.call(TYPES, rid)) {
       showResult(rid, true);
+      requestStats(rid, 0);
     } else {
       showScreen('start');
     }

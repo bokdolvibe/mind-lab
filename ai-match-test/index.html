@@ -814,6 +814,13 @@
     'use strict';
 
     /* ==========================================================
+       누적 통계 그래프 표시 토글
+       - 초기에는 숨김, 요청 시 true로 변경
+       - false여도 결과 저장(logResult → Google Sheets)은 항상 동작
+       ========================================================== */
+    var SHOW_STATS = false;
+
+    /* ==========================================================
        [SCORING START]
        6 usage archetypes:
          modoo    = 국산·국내 서비스 찰떡형 (한국어·생활 밀착)
@@ -1213,6 +1220,7 @@
     }
 
     function requestStats(typeId, delay) {
+      if (!SHOW_STATS) { hideStats(); return; }
       if (statsTimer) { clearTimeout(statsTimer); statsTimer = null; }
       abortStats();
       var seq = ++statsSeq;
@@ -1271,6 +1279,7 @@
     }
 
     function renderStats(data, typeId) {
+      if (!SHOW_STATS) { hideStats(); return; }
       var sec = document.getElementById('stats-section');
       var body = document.getElementById('stats-body');
       if (!sec || !body) return;

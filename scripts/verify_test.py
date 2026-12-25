@@ -123,7 +123,7 @@ for needle in ['property="og:title"', 'property="og:description"', 'property="og
     assert needle in src, f"missing {needle} in burnout-test"
 hub = (ROOT / "index.html").read_text(encoding="utf-8")
 for needle in ['property="og:title"', 'property="og:description"', 'property="og:type"', 'property="og:url"',
-               './burnout-test/', '다음 테스트', '돈·소비 성향', '인간관계 에너지', 'AD SLOT']:
+               './burnout-test/', './ai-match-test/', '다음 테스트', '돈·소비 성향', '인간관계 에너지', 'AD SLOT']:
     assert needle in hub, f"missing {needle} in hub"
 print("[OK] meta tags, hub links, upcoming cards, ad placeholders present")
 print("\nALL CHECKS PASSED")

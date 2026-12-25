@@ -6,15 +6,17 @@
 
 - 허브: https://bokdolvibe.github.io/pick-lab/
 - 테스트 01 · 직장·일 번아웃 유형 테스트: https://bokdolvibe.github.io/pick-lab/burnout-test/
-- 결과 공유 링크 예시: https://bokdolvibe.github.io/pick-lab/burnout-test/?result=perfection
+- 테스트 02 · 나에게 맞는 모두의 AI는?: https://bokdolvibe.github.io/pick-lab/ai-match-test/
+- 결과 공유 링크 예시: https://bokdolvibe.github.io/pick-lab/burnout-test/?result=perfection · https://bokdolvibe.github.io/pick-lab/ai-match-test/?result=modoo
 
 ## 테스트 목록
 
 | # | 테스트 | 상태 | 링크 |
 |---|--------|------|------|
 | 01 | **직장·일 번아웃 유형 테스트** — 출근 전, 내 멘탈 배터리 잔량은? (약 1분 · 10문항 · 6가지 유형) | 공개 | [`/burnout-test/`](./burnout-test/) |
-| 02 | 돈·소비 성향 테스트 | 준비 중 | — |
-| 03 | 인간관계 에너지 테스트 | 준비 중 | — |
+| 02 | **나에게 맞는 모두의 AI는?** — 내 AI 활용 스타일 궁합 테스트 (약 1분 · 10문항 · 6가지 유형) | 공개 | [`/ai-match-test/`](./ai-match-test/) |
+| 03 | 돈·소비 성향 테스트 | 준비 중 | — |
+| 04 | 인간관계 에너지 테스트 | 준비 중 | — |
 
 ### Test 01 · 직장·일 번아웃 유형 (6가지)
 
@@ -32,11 +34,30 @@
 ## 구조
 
 ```
-index.html               허브 랜딩 페이지 (브랜드 · 테스트 01 카드 · 다음 테스트 준비 중 카드)
-burnout-test/index.html  테스트 01 — CSS/JS 인라인 자체 완결형 (시작 · 질문 · 결과 · 공유)
-scripts/verify_test.py   채점 로직 검증 (JS 문법 컴파일 + 6개 유형 도달 가능성 전수 검사)
-.nojekyll                GitHub Pages Jekyll 처리 비활성화
+index.html                허브 랜딩 페이지 (브랜드 · 테스트 01·02 카드 · 다음 테스트 준비 중 카드)
+burnout-test/index.html   테스트 01 — CSS/JS 인라인 자체 완결형 (시작 · 질문 · 결과 · 공유)
+ai-match-test/index.html  테스트 02 — '나에게 맞는 모두의 AI는?' (시작 · 질문 · 결과 · 공유 · 실시간 통계)
+ai-match-test/thumb-card.png   테스트 02 카드형 썸네일 (1200×675)
+ai-match-test/thumb-photo.png  테스트 02 실사 사진 기반 썸네일 샘플 (1200×675 · CC0 사진)
+ai-match-test/banner.png       테스트 02 버튼형 배너 (1000×240)
+scripts/verify_test.py         테스트 01 채점 로직 검증
+scripts/verify_ai_match_test.py 테스트 02 채점 로직 검증
+.nojekyll                 GitHub Pages Jekyll 처리 비활성화
 ```
+
+### Test 02 · 나에게 맞는 모두의 AI는? (6가지)
+
+| 유형 | 궁합 | 성향 | 해시태그 |
+|------|------|------|----------|
+| `modoo` 🇰🇷 모두아이 찰떡형 | 95% | 우리말·국내 서비스가 편한 생활형 | #국산 AI #생활 밀착 #한국어 찰떡 |
+| `coder` 💻 글로벌 문서·코딩형 | 92% | 긴 문서와 코드를 척척 맡기는 실무형 | #문서 요약 #코딩 #영어 자료 |
+| `guardian` 🛡️ 안전 최우선 하이브리드형 | 91% | 정보 지키며 골라 쓰는 신중형 | #보안 #프라이버시 #하이브리드 |
+| `creator` 🎨 아이디어 크리에이터형 | 89% | 상상을 글로 옮기는 창작형 | #창작 #브레인스토밍 #문장 |
+| `daily` ☕ 가벼운 일상 비서형 | 86% | 필요할 때만 슥 꺼내 쓰는 실용형 | #무료 위주 #짧게 질문 #생활 도우미 |
+| `explorer` 🧭 신기술 탐험가형 | 84% | 새 도구를 일단 써 보는 얼리어답터형 | #얼리어답터 #비교 실험 #새기능 |
+
+재미로 보는 사용 습관 테스트이며, 특정 AI 서비스의 공식 추천이나 정부·기관의 안내가 아닙니다.
+
 
 ### 기능 메모
 
@@ -55,8 +76,9 @@ scripts/verify_test.py   채점 로직 검증 (JS 문법 컴파일 + 6개 유형
 
 ```bash
 python3 scripts/verify_test.py
+python3 scripts/verify_ai_match_test.py
 ```
 
 ---
 
-재미와 자기 점검을 위한 콘텐츠이며, 의학적 진단이 아닙니다.
+재미와 자기 점검을 위한 콘텐츠이며 의학적 진단이 아닙니다. (테스트 02는 특정 AI 서비스의 공식 추천이나 정부·기관의 안내가 아닙니다.)

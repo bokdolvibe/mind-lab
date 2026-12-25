@@ -7,7 +7,8 @@
 - 허브: https://bokdolvibe.github.io/pick-lab/
 - 테스트 01 · 직장·일 번아웃 유형 테스트: https://bokdolvibe.github.io/pick-lab/burnout-test/
 - 테스트 02 · 나에게 맞는 모두의 AI는?: https://bokdolvibe.github.io/pick-lab/ai-match-test/
-- 결과 공유 링크 예시: https://bokdolvibe.github.io/pick-lab/burnout-test/?result=perfection · https://bokdolvibe.github.io/pick-lab/ai-match-test/?result=modoo
+- 테스트 03 · 40억 부동산이 있다면?: https://bokdolvibe.github.io/pick-lab/estate-40b-survey/
+- 결과 공유 링크 예시: https://bokdolvibe.github.io/pick-lab/burnout-test/?result=perfection · https://bokdolvibe.github.io/pick-lab/ai-match-test/?result=modoo · https://bokdolvibe.github.io/pick-lab/estate-40b-survey/?result=allin
 
 ## 테스트 목록
 
@@ -15,8 +16,9 @@
 |---|--------|------|------|
 | 01 | **직장·일 번아웃 유형 테스트** — 출근 전, 내 멘탈 배터리 잔량은? (약 1분 · 10문항 · 6가지 유형) | 공개 | [`/burnout-test/`](./burnout-test/) |
 | 02 | **나에게 맞는 모두의 AI는?** — 내 AI 활용 스타일 궁합 테스트 (약 1분 · 10문항 · 6가지 유형) | 공개 | [`/ai-match-test/`](./ai-match-test/) |
-| 03 | 돈·소비 성향 테스트 | 준비 중 | — |
-| 04 | 인간관계 에너지 테스트 | 준비 중 | — |
+| 03 | **40억 부동산이 있다면?** — 노후 부동산 스타일 5문항 앙케이트 (약 30초 · 5문항 · 5가지 스타일) | 공개 | [`/estate-40b-survey/`](./estate-40b-survey/) |
+| 04 | 돈·소비 성향 테스트 | 준비 중 | — |
+| 05 | 인간관계 에너지 테스트 | 준비 중 | — |
 
 ### Test 01 · 직장·일 번아웃 유형 (6가지)
 
@@ -34,14 +36,18 @@
 ## 구조
 
 ```
-index.html                허브 랜딩 페이지 (브랜드 · 테스트 01·02 카드 · 다음 테스트 준비 중 카드)
+index.html                허브 랜딩 페이지 (브랜드 · 테스트 01·02·03 카드 · 다음 테스트 준비 중 카드)
 burnout-test/index.html   테스트 01 — CSS/JS 인라인 자체 완결형 (시작 · 질문 · 결과 · 공유)
 ai-match-test/index.html  테스트 02 — '나에게 맞는 모두의 AI는?' (시작 · 질문 · 결과 · 공유 · 실시간 통계)
 ai-match-test/thumb-card.png   테스트 02 카드형 썸네일 (1200×675)
 ai-match-test/thumb-photo.png  테스트 02 실사 사진 기반 썸네일 샘플 (1200×675 · CC0 사진)
 ai-match-test/banner.png       테스트 02 버튼형 배너 (1000×240)
+estate-40b-survey/index.html   테스트 03 — '40억 부동산이 있다면?' 5문항 앙케이트 (시작 · 질문 · 결과 · 공유 · 통계 숨김)
+estate-40b-survey/thumb-photo.png  테스트 03 실사 사진 기반 썸네일 (1200×675 · CC0 사진)
+estate-40b-survey/banner.png       테스트 03 버튼형 배너 (1000×240)
 scripts/verify_test.py         테스트 01 채점 로직 검증
 scripts/verify_ai_match_test.py 테스트 02 채점 로직 검증
+scripts/verify_estate40b_test.py 테스트 03 채점 로직 검증
 .nojekyll                 GitHub Pages Jekyll 처리 비활성화
 ```
 
@@ -77,6 +83,7 @@ scripts/verify_ai_match_test.py 테스트 02 채점 로직 검증
 ```bash
 python3 scripts/verify_test.py
 python3 scripts/verify_ai_match_test.py
+python3 scripts/verify_estate40b_test.py
 ```
 
 ---

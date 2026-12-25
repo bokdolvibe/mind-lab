@@ -384,12 +384,11 @@
     .gauge-wrap { position: relative; display: flex; flex-direction: column; align-items: center; }
     .gauge { width: min(84%, 260px); height: auto; display: block; filter: drop-shadow(0 12px 18px rgba(64,42,16,.10)); }
     .g-track { fill: #FBF5EC; stroke: #2A241D; stroke-width: 5; }
-    .g-nub { fill: #2A241D; }
     .g-fill {
       fill: var(--accent);
       width: 0;
       transition: width 1.05s cubic-bezier(.22,.8,.2,1);
-      rx: 13px;
+      rx: 10px;
     }
     .g-fill.low { animation: lowSkew 1.8s ease-in-out infinite; }
     @keyframes lowSkew {
@@ -740,7 +739,7 @@
           <p class="start-desc">10가지 질문으로 내 AI 사용 습관을 알아보고<br>나에게 맞는 AI 유형을 찾아보세요.</p>
 
           <div class="type-strip" aria-label="6가지 유형">
-            <span>🇰🇷</span><span>💻</span><span>🛡️</span><span>🎨</span><span>☕</span><span>🧭</span>
+            <span>🏠</span><span>💻</span><span>🛡️</span><span>🎨</span><span>☕</span><span>🧭</span>
           </div>
 
           <button id="btn-start" class="btn btn-primary" type="button">테스트 시작하기</button>
@@ -852,7 +851,7 @@
         options: [
           { emoji: '☕', arch: 'daily',    text: "일단 한 줄로 요약해 달라고 한 뒤, 필요할 때만 더 묻는다" },
           { emoji: '🧠', arch: 'coder',    text: "근거와 예시를 더 대라며 꼬리를 물고 파고든다" },
-          { emoji: '🇰🇷', arch: 'modoo',    text: "우리말로, 우리나라 제도와 상황에 맞게 다시 설명해 달라고 한다" },
+          { emoji: '💬', arch: 'modoo',    text: "우리말로, 우리나라 제도와 상황에 맞게 다시 설명해 달라고 한다" },
           { emoji: '🧪', arch: 'explorer', text: "같은 질문을 다른 AI에도 넣어 답을 비교해 본다" }
         ]
       },
@@ -861,7 +860,7 @@
         q: '새 AI 서비스에 가입하기 전, 가장 걸리는 점은?',
         options: [
           { emoji: '🛡️', arch: 'guardian', text: "내 대화 내용과 계정 정보가 어떻게 보관되는지" },
-          { emoji: '🇰🇷', arch: 'modoo',    text: "한국어 서비스 품질과 국내 이용자 지원이 되는지" },
+          { emoji: '🏠', arch: 'modoo',    text: "한국어 서비스 품질과 국내 이용자 지원이 되는지" },
           { emoji: '🚀', arch: 'explorer', text: "요즘 새로 나온 모델인지, 얼마나 실험적인 기능이 있는지" },
           { emoji: '📱', arch: 'daily',    text: "복잡한 설정 없이 바로 쓸 수 있는지" }
         ]
@@ -881,7 +880,7 @@
         q: '건강·금융·가족 문제처럼 조심스러운 질문을 해야 한다면?',
         options: [
           { emoji: '🛡️', arch: 'guardian', text: "이름·계좌번호 같은 건 빼고, 믿을 수 있는 서비스에만 묻는다" },
-          { emoji: '🇰🇷', arch: 'modoo',    text: "국내 공공 서비스나 공식 안내문을 먼저 확인한다" },
+          { emoji: '🏛️', arch: 'modoo',    text: "국내 공공 서비스나 공식 안내문을 먼저 확인한다" },
           { emoji: '📝', arch: 'daily',    text: "부담 없이 짧게 묻고 핵심만 챙긴다" },
           { emoji: '🎭', arch: 'creator',  text: "상황을 이야기처럼 정리해서 AI에게 조언을 구해 본다" }
         ]
@@ -912,7 +911,7 @@
         options: [
           { emoji: '🪙', arch: 'daily',    text: "무료로 충분하면 굳이 안 쓴다. 필요할 때만 잠깐 쓴다" },
           { emoji: '🛡️', arch: 'guardian', text: "돈을 내더라도 내 정보 보호 약속이 확실한 곳이 좋다" },
-          { emoji: '🇰🇷', arch: 'modoo',    text: "우리말과 국내 서비스에서 쓸 수 있는 무료 기능을 먼저 찾아본다" },
+          { emoji: '🏠', arch: 'modoo',    text: "우리말과 국내 서비스에서 쓸 수 있는 무료 기능을 먼저 찾아본다" },
           { emoji: '✨', arch: 'creator',  text: "창작에 도움이 된다면 아깝지 않다" }
         ]
       },
@@ -920,7 +919,7 @@
         chip: '10년 뒤 내 AI',
         q: '10년 뒤, 내 일상의 AI는 어떻게 되어 있으면 좋을까?',
         options: [
-          { emoji: '🇰🇷', arch: 'modoo',    text: "우리말과 우리 제도에 맞는 AI가 일상 곳곳에 자리 잡았으면" },
+          { emoji: '🏠', arch: 'modoo',    text: "우리말과 우리 제도에 맞는 AI가 일상 곳곳에 자리 잡았으면" },
           { emoji: '🛡️', arch: 'guardian', text: "내 정보는 내가 통제하는, 안전이 먼저인 AI였으면" },
           { emoji: '🎨', arch: 'creator',  text: "상상한 것을 현실로 만들어 주는 창작 파트너였으면" },
           { emoji: '🚀', arch: 'explorer', text: "지금은 상상도 못 할 신기능이 가득했으면" }
@@ -964,7 +963,7 @@
         name: '모두아이 찰떡형',
         match: 95,
         role: '우리말·국내 서비스가 편한 생활형',
-        emoji: '🇰🇷',
+        emoji: '🏠',
         accent: '#2563EB',
         soft: '#E8F0FE',
         tags: ['국산 AI', '생활 밀착', '한국어 찰떡'],
@@ -1539,10 +1538,9 @@
         '<section class="r-hero">' +
           '<span class="r-chip">나에게 맞는 모두의 AI는?</span>' +
           '<div class="gauge-wrap">' +
-            '<svg class="gauge" viewBox="0 0 220 96" aria-hidden="true">' +
-              '<rect class="g-track" x="4" y="12" width="192" height="72" rx="20"/>' +
-              '<rect class="g-nub" x="204" y="34" width="12" height="28" rx="5"/>' +
-              '<rect class="g-fill" id="g-fill" x="14" y="22" width="0" height="52" rx="13"/>' +
+            '<svg class="gauge" viewBox="0 0 220 56" aria-hidden="true">' +
+              '<rect class="g-track" x="4" y="8" width="212" height="40" rx="20"/>' +
+                            '<rect class="g-fill" id="g-fill" x="14" y="18" width="0" height="20" rx="10"/>' +
             '</svg>' +
             '<div class="gauge-read"><span class="num" id="g-num">0</span><span class="pct">%</span></div>' +
             '<div class="gauge-cap">나와의 AI 궁합 지수</div>' +
@@ -1602,7 +1600,7 @@
       var fill = document.getElementById('g-fill');
       var num = document.getElementById('g-num');
       if (!fill || !num) return;
-      var innerW = 172; // 14 → 186
+      var innerW = 192; // 14 → 206
       var targetW = Math.max(18, innerW * pct / 100);
       fill.classList.toggle('low', pct <= 25);
       fill.style.width = '0px';

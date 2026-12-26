@@ -9,7 +9,8 @@
 - 테스트 02 · 나에게 맞는 모두의 AI는?: https://bokdolvibe.github.io/pick-lab/ai-match-test/
 - 테스트 03 · 40억 부동산이 있다면?: https://bokdolvibe.github.io/pick-lab/estate-40b-survey/
 - 테스트 04 · 34억 반포124 청약, 내 스타일은?: https://bokdolvibe.github.io/pick-lab/banpo124-survey/
-- 결과 공유 링크 예시: https://bokdolvibe.github.io/pick-lab/burnout-test/?result=perfection · https://bokdolvibe.github.io/pick-lab/ai-match-test/?result=modoo · https://bokdolvibe.github.io/pick-lab/estate-40b-survey/?result=allin · https://bokdolvibe.github.io/pick-lab/banpo124-survey/?result=allin84
+- 테스트 05 · 나의 최애 피자스쿨의 피자는?: https://bokdolvibe.github.io/pick-lab/pizzaschool-survey/
+- 결과 공유 링크 예시: https://bokdolvibe.github.io/pick-lab/burnout-test/?result=perfection · https://bokdolvibe.github.io/pick-lab/ai-match-test/?result=modoo · https://bokdolvibe.github.io/pick-lab/estate-40b-survey/?result=allin · https://bokdolvibe.github.io/pick-lab/banpo124-survey/?result=allin84 · https://bokdolvibe.github.io/pick-lab/pizzaschool-survey/?result=goguma
 
 ## 테스트 목록
 
@@ -19,8 +20,9 @@
 | 02 | **나에게 맞는 모두의 AI는?** — 내 AI 활용 스타일 궁합 테스트 (약 1분 · 10문항 · 6가지 유형) | 공개 | [`/ai-match-test/`](./ai-match-test/) |
 | 03 | **40억 부동산이 있다면?** — 노후 부동산 스타일 5문항 앙케이트 (약 30초 · 5문항 · 5가지 스타일) | 공개 | [`/estate-40b-survey/`](./estate-40b-survey/) |
 | 04 | **34억 반포124 청약, 내 스타일은?** — 청약 스타일 5문항 앙케이트 (약 30초 · 5문항 · 5가지 스타일) | 공개 | [`/banpo124-survey/`](./banpo124-survey/) |
-| 05 | 돈·소비 성향 테스트 | 준비 중 | — |
-| 06 | 인간관계 에너지 테스트 | 준비 중 | — |
+| 05 | **나의 최애 피자스쿨의 피자는?** — 피자스쿨 최애 메뉴 5문항 앙케이트 (약 30초 · 5문항 · 5가지 유형) | 공개 | [`/pizzaschool-survey/`](./pizzaschool-survey/) |
+| 06 | 돈·소비 성향 테스트 | 준비 중 | — |
+| 07 | 인간관계 에너지 테스트 | 준비 중 | — |
 
 ### Test 01 · 직장·일 번아웃 유형 (6가지)
 
@@ -38,7 +40,7 @@
 ## 구조
 
 ```
-index.html                허브 랜딩 페이지 (브랜드 · 테스트 01·02·03·04 카드 · 다음 테스트 준비 중 카드)
+index.html                허브 랜딩 페이지 (브랜드 · 테스트 01·02·03·04·05 카드 · 다음 테스트 준비 중 카드)
 burnout-test/index.html   테스트 01 — CSS/JS 인라인 자체 완결형 (시작 · 질문 · 결과 · 공유)
 ai-match-test/index.html  테스트 02 — '나에게 맞는 모두의 AI는?' (시작 · 질문 · 결과 · 공유 · 실시간 통계)
 ai-match-test/thumb-card.png   테스트 02 카드형 썸네일 (1200×675)
@@ -50,10 +52,14 @@ estate-40b-survey/banner.png       테스트 03 버튼형 배너 (1000×240)
 banpo124-survey/index.html   테스트 04 — '34억 반포124 청약, 내 스타일은?' 5문항 앙케이트 (시작 · 질문 · 결과 · 공유 · 통계 숨김)
 banpo124-survey/thumb-photo.png  테스트 04 실사 사진 기반 썸네일 (1200×675 · CC0 사진)
 banpo124-survey/banner.png       테스트 04 버튼형 배너 (1000×240)
+pizzaschool-survey/index.html   테스트 05 — '나의 최애 피자스쿨의 피자는?' 5문항 앙케이트 (시작 · 질문 · 결과 · 공유 · 통계 숨김)
+pizzaschool-survey/thumb-photo.png  테스트 05 실사 사진 기반 썸네일 (1200×675 · CC0 사진)
+pizzaschool-survey/banner.png       테스트 05 버튼형 배너 (1000×240)
 scripts/verify_test.py         테스트 01 채점 로직 검증
 scripts/verify_ai_match_test.py 테스트 02 채점 로직 검증
 scripts/verify_estate40b_test.py 테스트 03 채점 로직 검증
 scripts/verify_banpo124_test.py 테스트 04 채점 로직 검증
+scripts/verify_pizzaschool_test.py 테스트 05 채점 로직 검증
 .nojekyll                 GitHub Pages Jekyll 처리 비활성화
 ```
 
@@ -83,6 +89,18 @@ scripts/verify_banpo124_test.py 테스트 04 채점 로직 검증
 
 재미로 보는 앙케이트이며, 청약·투자·대출 조언이 아닙니다. (실제 청약 조건과 자금 계획은 공고문·전문가 안내를 확인하세요.)
 
+### Test 05 · 나의 최애 피자스쿨의 피자는? (5가지)
+
+| 유형 | 최애 지수 | 성향 | 해시태그 |
+|------|-----------|------|----------|
+| `goguma` 🍠 고구마피자형 | 92% | 달콤 고구마에 마요머스터드까지, 달콤한 최애형 | #달콤 고구마 #마요머스터드 소스 #10,900원 |
+| `potato` 🥔 포테이토피자형 | 88% | 감자·베이컨·마요네즈, 실패 없는 무난한 인기형 | #감자 듬뿍 #베이컨+마요네즈 #11,900원 |
+| `bulgogi` 🥩 불고기피자형 | 84% | 한국식 불고기에 양파까지, 익숙해서 더 당기는 인기형 | #한국식 불고기 #양파 듬뿍 #11,900원 |
+| `classic` 🍕 치즈·페퍼로니 클래식형 | 79% | 8,900원 치즈피자·9,900원 페퍼로니, 기본이 최고인 클래식형 | #치즈 8,900원 #페퍼로니 9,900원 #기본의 정석 |
+| `premium` 🔥 아이리쉬포테이토·직화홀릭바이트형 | 71% | 사워크림 감자와 직화 불맛, 한 끼 제대로 먹는 프리미엄형 | #아이리쉬포테이토 12,900원 #직화홀릭바이트 14,900원 #한 끼 제대로 |
+
+재미로 보는 앙케이트이며, 피자스쿨의 공식 테스트가 아닙니다. (메뉴·가격은 매장과 시점에 따라 달라질 수 있어요.)
+
 ### 기능 메모
 
 - **결과 공유**: `?result=<type>` 쿼리로 특정 결과 카드를 바로 열 수 있습니다 (공유 링크 → "나도 테스트 해보기" CTA).
@@ -103,6 +121,7 @@ python3 scripts/verify_test.py
 python3 scripts/verify_ai_match_test.py
 python3 scripts/verify_estate40b_test.py
 python3 scripts/verify_banpo124_test.py
+python3 scripts/verify_pizzaschool_test.py
 ```
 
 ---
